@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DawaCheck — will this medicine box finish before it expires?</title>
+<meta name="description" content="DawaCheck plans a household medicine box against the expiry dates printed on the strips: what to set aside today, what to use first, and what is fine as planned.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">DawaCheck · दवा जाँच</p>
+  <h1>Will this medicine box finish<br>before it expires?</h1>
+  <p class="lede"><strong>The problem:</strong> almost every home keeps a drawer of medicine strips.
+  Some expired months ago. Some hold far more tablets than can ever be taken before the date
+  printed on the strip — and nobody finds out until the tablets are wasted, or worse, taken.</p>
+  <p class="lede"><strong>What DawaCheck does:</strong> for each strip it counts the days.
+  Tablets in the box, dose per day, expiry date — plain arithmetic, no guessing.
+  <strong>The outcome:</strong> a short list a caregiver can act on today.</p>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="panel">
+    <h2>The medicine box <span class="hindi">दवा का डिब्बा</span></h2>
+    <p class="note">Sample box, labelled as sample: the daily medicines of Ramesh Gupta, 58,
+    looked after by his son Arjun. Dates are written the way strips are printed.
+    Add your own below — everything is worked out on this page, nothing is sent anywhere.</p>
+    <table id="box-table">
+      <thead>
+        <tr><th>Medicine</th><th>Tablets</th><th>Per day</th><th>Expiry</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <form id="add-form">
+      <h3>Add a medicine</h3>
+      <div class="form-grid">
+        <label>Name
+          <input name="name" required placeholder="e.g. Metformin 500 mg">
+        </label>
+        <label>Tablets in the box
+          <input name="qty" type="number" min="0" step="1" required placeholder="30">
+        </label>
+        <label>Tablets per day
+          <input name="dose" type="number" min="0" step="0.5" required placeholder="1">
+        </label>
+        <label>Expiry month on the strip
+          <input name="expiryMonth" type="month">
+        </label>
+      </div>
+      <p class="note">Leave the month empty if the date has rubbed off — DawaCheck will say
+      plainly that it cannot plan that strip. Strips print a month and year; the month
+      counts to its last day.</p>
+      <button type="submit">Add to the box</button>
+      <button type="button" id="reset-btn" class="ghost">Back to the sample box</button>
+    </form>
+  </section>
+
+  <section id="plan" aria-label="The plan"></section>
+
+  <section class="panel bench">
+    <h2>Checked, not claimed <span class="hindi">जाँच</span></h2>
+    <p>The counting above was tested against <strong>DawaBench-24</strong>: 24 boxes whose
+    right answers were worked out by hand from a calendar — exact-boundary finishes,
+    one-tablet-over boxes, half-tablet doses, strips that expired yesterday.
+    The bench runs here, in your browser, on the same code this page uses.</p>
+    <p id="bench-result" class="bench-result">Running DawaBench-24…</p>
+  </section>
+
+  <section class="panel limits">
+    <h2>What DawaCheck does not do</h2>
+    <ul>
+      <li>It never says take a dose or skip a dose. It only compares dates and counts. Dosing decisions stay with the doctor.</li>
+      <li>It plans daily medicines. As-needed medicines (like paracetamol for fever) are listed, not planned.</li>
+      <li>It works with tablets and strips. Syrups, insulin units and inhalers are not counted in this version.</li>
+      <li>The box above is sample data, labelled as sample. Your own entries never leave this page.</li>
+      <li>No language model is used, on purpose: the same box always gives the same plan, and anyone can re-run the bench.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>DawaCheck — built for Code for Change (HackathonForEveryone) by M S Abhishek, solo.
+  Plain HTML, CSS and JavaScript; the counting engine is one file with no dependencies.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+{
+  "bench": "DawaBench-24",
+  "today": "2026-11-28",
+  "passed": 24,
+  "total": 24,
+  "rows": [
+    {
+      "id": "B01",
+      "med": {
+        "name": "B01",
+        "qty": 30,
+        "dosePerDay": 1,
+        "expiry": "2026-12-28"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 30
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 30
+      },
+      "pass": true
+    },
+    {
+      "id": "B02",
+      "med": {
+        "name": "B02",
+        "qty": 31,
+        "dosePerDay": 1,
+        "expiry": "2026-12-28"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 31
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 31
+      },
+      "pass": true
+    },
+    {
+      "id": "B03",
+      "med": {
+        "name": "B03",
+        "qty": 32,
+        "dosePerDay": 1,
+        "expiry": "2026-12-28"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 1
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 1,
+        "daysToFinish": 32
+      },
+      "pass": true
+    },
+    {
+      "id": "B04",
+      "med": {
+        "name": "B04",
+        "qty": 10,
+        "dosePerDay": 2,
+        "expiry": "2026-11-27"
+      },
+      "expected": {
+        "status": "expired"
+      },
+      "got": {
+        "status": "expired",
+        "leftover": 0,
+        "daysToFinish": null
+      },
+      "pass": true
+    },
+    {
+      "id": "B05",
+      "med": {
+        "name": "B05",
+        "qty": 10,
+        "dosePerDay": 2,
+        "expiry": "2025-01-01"
+      },
+      "expected": {
+        "status": "expired"
+      },
+      "got": {
+        "status": "expired",
+        "leftover": 0,
+        "daysToFinish": null
+      },
+      "pass": true
+    },
+    {
+      "id": "B06",
+      "med": {
+        "name": "B06",
+        "qty": 5,
+        "dosePerDay": 1,
+        "expiry": "2026-11-28"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 4
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 4,
+        "daysToFinish": 5
+      },
+      "pass": true
+    },
+    {
+      "id": "B07",
+      "med": {
+        "name": "B07",
+        "qty": 1,
+        "dosePerDay": 1,
+        "expiry": "2026-11-28"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 1
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "B08",
+      "med": {
+        "name": "B08",
+        "qty": 20,
+        "dosePerDay": 1,
+        "expiry": null
+      },
+      "expected": {
+        "status": "no-expiry"
+      },
+      "got": {
+        "status": "no-expiry",
+        "leftover": 0,
+        "daysToFinish": null
+      },
+      "pass": true
+    },
+    {
+      "id": "B09",
+      "med": {
+        "name": "B09",
+        "qty": 20,
+        "dosePerDay": 0,
+        "expiry": "2027-01-01"
+      },
+      "expected": {
+        "status": "no-dose"
+      },
+      "got": {
+        "status": "no-dose",
+        "leftover": 0,
+        "daysToFinish": null
+      },
+      "pass": true
+    },
+    {
+      "id": "B10",
+      "med": {
+        "name": "B10",
+        "qty": 0,
+        "dosePerDay": 1,
+        "expiry": "2027-01-01"
+      },
+      "expected": {
+        "status": "empty"
+      },
+      "got": {
+        "status": "empty",
+        "leftover": 0,
+        "daysToFinish": null
+      },
+      "pass": true
+    },
+    {
+      "id": "B11",
+      "med": {
+        "name": "B11",
+        "qty": 60,
+        "dosePerDay": 2,
+        "expiry": "2027-03-31"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 30
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 30
+      },
+      "pass": true
+    },
+    {
+      "id": "B12",
+      "med": {
+        "name": "B12",
+        "qty": 100,
+        "dosePerDay": 3,
+        "expiry": "2026-12-10"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 61
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 61,
+        "daysToFinish": 34
+      },
+      "pass": true
+    },
+    {
+      "id": "B13",
+      "med": {
+        "name": "B13",
+        "qty": 14,
+        "dosePerDay": 0.5,
+        "expiry": "2026-12-26"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 28
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 28
+      },
+      "pass": true
+    },
+    {
+      "id": "B14",
+      "med": {
+        "name": "B14",
+        "qty": 15,
+        "dosePerDay": 0.5,
+        "expiry": "2026-12-26"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 0.5
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 0.5,
+        "daysToFinish": 30
+      },
+      "pass": true
+    },
+    {
+      "id": "B15",
+      "med": {
+        "name": "B15",
+        "qty": 90,
+        "dosePerDay": 1,
+        "expiry": "2027-02-28"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 90
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 90
+      },
+      "pass": true
+    },
+    {
+      "id": "B16",
+      "med": {
+        "name": "B16",
+        "qty": 94,
+        "dosePerDay": 1,
+        "expiry": "2027-02-28"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 1
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 1,
+        "daysToFinish": 94
+      },
+      "pass": true
+    },
+    {
+      "id": "B17",
+      "med": {
+        "name": "B17",
+        "qty": 7,
+        "dosePerDay": 7,
+        "expiry": "2026-11-29"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 1
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "B18",
+      "med": {
+        "name": "B18",
+        "qty": 8,
+        "dosePerDay": 7,
+        "expiry": "2026-11-28"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 1
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 1,
+        "daysToFinish": 2
+      },
+      "pass": true
+    },
+    {
+      "id": "B19",
+      "med": {
+        "name": "B19",
+        "qty": 365,
+        "dosePerDay": 1,
+        "expiry": "2027-11-28"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 365
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 365
+      },
+      "pass": true
+    },
+    {
+      "id": "B20",
+      "med": {
+        "name": "B20",
+        "qty": 400,
+        "dosePerDay": 1,
+        "expiry": "2027-11-28"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 34
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 34,
+        "daysToFinish": 400
+      },
+      "pass": true
+    },
+    {
+      "id": "B21",
+      "med": {
+        "name": "B21",
+        "qty": 3,
+        "dosePerDay": 1,
+        "expiry": "2026-11-01"
+      },
+      "expected": {
+        "status": "expired"
+      },
+      "got": {
+        "status": "expired",
+        "leftover": 0,
+        "daysToFinish": null
+      },
+      "pass": true
+    },
+    {
+      "id": "B22",
+      "med": {
+        "name": "B22",
+        "qty": 50,
+        "dosePerDay": 5,
+        "expiry": "2026-12-08"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 10
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 10
+      },
+      "pass": true
+    },
+    {
+      "id": "B23",
+      "med": {
+        "name": "B23",
+        "qty": 56,
+        "dosePerDay": 5,
+        "expiry": "2026-12-08"
+      },
+      "expected": {
+        "status": "expires-first",
+        "leftover": 1
+      },
+      "got": {
+        "status": "expires-first",
+        "leftover": 1,
+        "daysToFinish": 12
+      },
+      "pass": true
+    },
+    {
+      "id": "B24",
+      "med": {
+        "name": "B24",
+        "qty": 21,
+        "dosePerDay": 2,
+        "expiry": "2026-12-31"
+      },
+      "expected": {
+        "status": "ok",
+        "daysToFinish": 11
+      },
+      "got": {
+        "status": "ok",
+        "leftover": 0,
+        "daysToFinish": 11
+      },
+      "pass": true
+    }
+  ]
+}
