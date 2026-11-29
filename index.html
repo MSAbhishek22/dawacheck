@@ -9,20 +9,36 @@
 </head>
 <body>
 <header class="hero">
-  <p class="kicker">DawaCheck · दवा जाँच</p>
-  <h1>Will this medicine box finish<br>before it expires?</h1>
-  <p class="lede"><strong>The problem:</strong> almost every home keeps a drawer of medicine strips.
-  Some expired months ago. Some hold far more tablets than can ever be taken before the date
-  printed on the strip — and nobody finds out until the tablets are wasted, or worse, taken.</p>
-  <p class="lede"><strong>What DawaCheck does:</strong> for each strip it counts the days.
-  Tablets in the box, dose per day, expiry date — plain arithmetic, no guessing.
-  <strong>The outcome:</strong> a short list a caregiver can act on today.</p>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">DawaCheck · दवा जाँच</p>
+      <h1>Will this medicine box finish<br>before it expires?</h1>
+      <p class="lede"><strong>The problem:</strong> almost every home keeps a drawer of medicine strips.
+      Some expired months ago. Some hold far more tablets than can ever be taken before the date
+      printed on the strip — and nobody finds out until the tablets are wasted, or worse, taken.</p>
+      <p class="lede"><strong>What DawaCheck does:</strong> for each strip it counts the days.
+      Tablets in the box, dose per day, expiry date — plain arithmetic, no guessing.
+      <strong>The outcome</strong> is a short list a caregiver can act on today — it is on the
+      right, and it re-plans itself the moment the box below changes.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#box">Check the box ↓</a>
+        <a class="btn ghost" href="#bench">See the proof ↓</a>
+      </div>
+    </div>
+
+    <aside class="verdict" aria-label="For this box, today">
+      <h2 class="verdict-title">For this box, today <span class="hindi">आज का हिसाब</span></h2>
+      <ul class="verdict-list" id="verdict-list"></ul>
+      <p class="verdict-bench"><span class="dot" aria-hidden="true"></span><span id="bench-line">Running DawaBench-24…</span></p>
+    </aside>
+  </div>
 </header>
 
 <main>
   <section class="kpis" id="kpis" aria-label="Summary"></section>
 
-  <section class="panel">
+  <section class="panel" id="box">
+    <p class="kicker">Step 1 · The box</p>
     <h2>The medicine box <span class="hindi">दवा का डिब्बा</span></h2>
     <p class="note">Sample box, labelled as sample: the daily medicines of Ramesh Gupta, 58,
     looked after by his son Arjun. Dates are written the way strips are printed.
@@ -58,9 +74,18 @@
     </form>
   </section>
 
-  <section id="plan" aria-label="The plan"></section>
+  <section id="plan" aria-label="The plan">
+    <div class="section-head">
+      <p class="kicker">Step 2 · The plan</p>
+      <h2>What to do with this box <span class="hindi">योजना</span></h2>
+      <p class="note">In the order to do it. Add or remove a strip above and this list
+      is worked out again, on the spot.</p>
+    </div>
+    <div id="plan-groups"></div>
+  </section>
 
-  <section class="panel bench">
+  <section class="panel bench" id="bench">
+    <p class="kicker">The proof</p>
     <h2>Checked, not claimed <span class="hindi">जाँच</span></h2>
     <p>The counting above was tested against <strong>DawaBench-24</strong>: 24 boxes whose
     right answers were worked out by hand from a calendar — exact-boundary finishes,
@@ -70,6 +95,7 @@
   </section>
 
   <section class="panel limits">
+    <p class="kicker">The limits</p>
     <h2>What DawaCheck does not do</h2>
     <ul>
       <li>It never says take a dose or skip a dose. It only compares dates and counts. Dosing decisions stay with the doctor.</li>

@@ -46,8 +46,8 @@
   function groupHtml(cls, title, hindi, items, emptyText) {
     var body = items.length ? items.map(medHtml).join('') :
       '<p class="empty-note">' + esc(emptyText) + '</p>';
-    return '<section class="group ' + cls + '"><h2>' + esc(title) +
-      ' <span class="hindi">' + esc(hindi) + '</span></h2>' + body + '</section>';
+    return '<section class="group ' + cls + '"><h3>' + esc(title) +
+      ' <span class="hindi">' + esc(hindi) + '</span></h3>' + body + '</section>';
   }
 
   function renderPlan() {
@@ -61,11 +61,24 @@
       '<div class="kpi"><div class="num">' + (s.nextExpiry || '—') + '</div><div class="lbl">next expiry date in this box</div></div>' +
       '<div class="kpi"><div class="num">' + s.needsInfoCount + '</div><div class="lbl">strips DawaCheck cannot plan yet — a date or dose is missing</div></div>';
 
-    el('plan').innerHTML =
+    el('plan-groups').innerHTML =
       groupHtml('danger', 'Set aside today', 'आज ही अलग करें', plan.groups.removeToday, 'Nothing in this box has expired. Good.') +
       groupHtml('warn', 'Use first, or return', 'पहले यही खत्म करें', plan.groups.useFirst, 'No strip runs out before it can be finished.') +
       groupHtml('ok', 'Fine as planned', 'ठीक है', plan.groups.fine, 'Nothing here yet.') +
       groupHtml('info', 'Cannot plan yet', 'जानकारी अधूरी है', plan.groups.needsInfo, 'Every strip has the date and dose it needs.');
+
+    // The verdict card in the hero: the same plan, as counts a
+    // caregiver can read at a glance. Presentation only — the
+    // groups above are the plan itself.
+    function vrow(cls, n, lbl) {
+      return '<li class="vrow ' + cls + '"><span class="vnum">' + n + '</span>' +
+        '<span class="vlbl">' + (n === 1 ? 'strip' : 'strips') + ' ' + lbl + '</span></li>';
+    }
+    el('verdict-list').innerHTML =
+      vrow('danger', plan.groups.removeToday.length, 'to set aside today') +
+      vrow('warn', plan.groups.useFirst.length, 'to use first, or return') +
+      vrow('ok', plan.groups.fine.length, 'fine as planned') +
+      vrow('info', plan.groups.needsInfo.length, 'cannot be planned yet');
   }
 
   function render() { renderBox(); renderPlan(); }
@@ -101,7 +114,9 @@
       if (pass && c.expect.daysToFinish !== undefined) pass = a.daysToFinish === c.expect.daysToFinish;
       if (pass) passed++;
     });
-    el('bench-result').textContent = 'DawaBench-24: ' + passed + ' / ' + D.BENCH.length + ' passed in this browser, just now.';
+    var line = 'DawaBench-24: ' + passed + ' / ' + D.BENCH.length + ' passed in this browser, just now.';
+    el('bench-result').textContent = line;
+    el('bench-line').textContent = line;
   })();
 
   render();
