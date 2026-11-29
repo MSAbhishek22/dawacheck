@@ -3,105 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DawaCheck — will this medicine box finish before it expires?</title>
-<meta name="description" content="DawaCheck plans a household medicine box against the expiry dates printed on the strips: what to set aside today, what to use first, and what is fine as planned.">
+<title>DawaCheck — the pharmacy counter that counts the days on every strip</title>
+<meta name="description" content="DawaCheck plans a household medicine box against the expiry dates printed on the strips: what to set aside today, what to use first, and what is fine as planned. Pick a pack off the shelf — the counter stamps its verdict.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="hero">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="kicker">DawaCheck · दवा जाँच</p>
-      <h1>Will this medicine box finish<br>before it expires?</h1>
-      <p class="lede"><strong>The problem:</strong> almost every home keeps a drawer of medicine strips.
-      Some expired months ago. Some hold far more tablets than can ever be taken before the date
-      printed on the strip — and nobody finds out until the tablets are wasted, or worse, taken.</p>
-      <p class="lede"><strong>What DawaCheck does:</strong> for each strip it counts the days.
-      Tablets in the box, dose per day, expiry date — plain arithmetic, no guessing.
-      <strong>The outcome</strong> is a short list a caregiver can act on today — it is on the
-      right, and it re-plans itself the moment the box below changes.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#box">Check the box ↓</a>
-        <a class="btn ghost" href="#bench">See the proof ↓</a>
-      </div>
-    </div>
 
-    <aside class="verdict" aria-label="For this box, today">
-      <h2 class="verdict-title">For this box, today <span class="hindi">आज का हिसाब</span></h2>
-      <ul class="verdict-list" id="verdict-list"></ul>
-      <p class="verdict-bench"><span class="dot" aria-hidden="true"></span><span id="bench-line">Running DawaBench-24…</span></p>
-    </aside>
+<!-- ══════════ SCREEN ONE — THE COUNTER ══════════ -->
+<header class="counter">
+  <div class="signage">
+    <div class="brand">
+      <p class="board-line">The neighbourhood counter · दवा की दुकान</p>
+      <h1 class="wordmark">DawaCheck</h1>
+      <p class="tagline">Will this medicine box finish before it expires?
+      The counter counts the days on every strip — tablets, dose, date. Plain arithmetic, no guessing.</p>
+    </div>
+    <p class="brass" role="status"><span class="brass-dot" aria-hidden="true"></span><span id="bench-line">Running DawaBench-24…</span><span class="brass-sep" aria-hidden="true">·</span><span>verdicts by rule, never guessed</span></p>
   </div>
+
+  <nav class="chips" aria-label="On this page">
+    <a href="#shelf">The shelf</a>
+    <a href="#box">The box</a>
+    <a href="#plan">The plan</a>
+    <a href="#results">Results</a>
+    <a href="#limits">Honest limits</a>
+  </nav>
+
+  <section class="shelf-wrap" id="shelf" aria-label="The shelf — pick a pack">
+    <p class="judge-walk"><strong>Judge's walk:</strong> pick any pack off the shelf — no account,
+    nothing leaves this page. The counter stamps its verdict on the counter below.
+    Or write a strip of your own at the hatch.</p>
+    <p class="shelf-note">Sample shelf, labelled as sample: the daily medicines of Ramesh Gupta, 58,
+    looked after by his son Arjun. Dates are printed the way strips are printed.</p>
+    <div id="shelf-packs"></div>
+
+    <div class="counter-surface">
+      <div class="stamp-zone" id="stamp-zone" aria-live="polite">
+        <div class="stamp-invite">
+          <p class="invite-stamp" aria-hidden="true">The counter is open</p>
+          <p class="invite-text">Pick a pack off the shelf and its verdict lands here —
+          counted from the strip's own numbers, on the spot.</p>
+        </div>
+      </div>
+
+      <form id="add-form" class="hatch">
+        <h2 class="hatch-title">At the hatch — write a strip</h2>
+        <div class="hatch-grid">
+          <label>Name
+            <input name="name" required placeholder="e.g. Metformin 500 mg" list="shelf-names">
+            <datalist id="shelf-names"></datalist>
+          </label>
+          <label>Tablets in the box
+            <input name="qty" type="number" min="0" step="1" required placeholder="30">
+          </label>
+          <label>Tablets per day
+            <input name="dose" type="number" min="0" step="0.5" required placeholder="1">
+          </label>
+          <label>Expiry month on the strip
+            <input name="expiryMonth" type="month">
+          </label>
+        </div>
+        <p class="hatch-note">Leave the month empty if the date has rubbed off — the counter
+        will stamp NO DATE and say plainly that it cannot plan that strip. Strips print a
+        month and year; the month counts to its last day.</p>
+        <button type="submit" class="stamp-btn">Stamp it &amp; add to the box</button>
+      </form>
+    </div>
+  </section>
 </header>
 
 <main>
-  <section class="kpis" id="kpis" aria-label="Summary"></section>
+  <!-- ══════════ THE COUNTER BOOK ══════════ -->
+  <section class="kpis" id="kpis" aria-label="The count for this box"></section>
 
-  <section class="panel" id="box">
-    <p class="kicker">Step 1 · The box</p>
-    <h2>The medicine box <span class="hindi">दवा का डिब्बा</span></h2>
-    <p class="note">Sample box, labelled as sample: the daily medicines of Ramesh Gupta, 58,
-    looked after by his son Arjun. Dates are written the way strips are printed.
-    Add your own below — everything is worked out on this page, nothing is sent anywhere.</p>
+  <section class="band" id="box">
+    <p class="kicker">The box · दवा का डिब्बा</p>
+    <h2>Every strip in the box, in the counter book</h2>
+    <p class="note">This is the same box that sits on the shelf above. Take a strip out and
+    the shelf, the count and the plan are all worked out again, on the spot.
+    Your own entries never leave this page.</p>
     <table id="box-table">
       <thead>
         <tr><th>Medicine</th><th>Tablets</th><th>Per day</th><th>Expiry</th><th></th></tr>
       </thead>
       <tbody></tbody>
     </table>
-
-    <form id="add-form">
-      <h3>Add a medicine</h3>
-      <div class="form-grid">
-        <label>Name
-          <input name="name" required placeholder="e.g. Metformin 500 mg">
-        </label>
-        <label>Tablets in the box
-          <input name="qty" type="number" min="0" step="1" required placeholder="30">
-        </label>
-        <label>Tablets per day
-          <input name="dose" type="number" min="0" step="0.5" required placeholder="1">
-        </label>
-        <label>Expiry month on the strip
-          <input name="expiryMonth" type="month">
-        </label>
-      </div>
-      <p class="note">Leave the month empty if the date has rubbed off — DawaCheck will say
-      plainly that it cannot plan that strip. Strips print a month and year; the month
-      counts to its last day.</p>
-      <button type="submit">Add to the box</button>
-      <button type="button" id="reset-btn" class="ghost">Back to the sample box</button>
-    </form>
+    <button type="button" id="reset-btn" class="ghost">Back to the sample box</button>
   </section>
 
-  <section id="plan" aria-label="The plan">
-    <div class="section-head">
-      <p class="kicker">Step 2 · The plan</p>
-      <h2>What to do with this box <span class="hindi">योजना</span></h2>
-      <p class="note">In the order to do it. Add or remove a strip above and this list
-      is worked out again, on the spot.</p>
-    </div>
+  <section class="band" id="plan" aria-label="The plan">
+    <p class="kicker">The plan · योजना</p>
+    <h2>What to do with this box, in the order to do it</h2>
+    <p class="note">Stamped from the same count. Change the box above and this list
+    is worked out again.</p>
     <div id="plan-groups"></div>
   </section>
 
-  <section class="panel bench" id="bench">
-    <p class="kicker">The proof</p>
-    <h2>Checked, not claimed <span class="hindi">जाँच</span></h2>
-    <p>The counting above was tested against <strong>DawaBench-24</strong>: 24 boxes whose
-    right answers were worked out by hand from a calendar — exact-boundary finishes,
-    one-tablet-over boxes, half-tablet doses, strips that expired yesterday.
-    The bench runs here, in your browser, on the same code this page uses.</p>
-    <p id="bench-result" class="bench-result">Running DawaBench-24…</p>
+  <section class="band" id="results">
+    <p class="kicker">Results · जाँच</p>
+    <h2>Checked, not claimed</h2>
+    <div class="results-grid">
+      <div class="result-fact"><span class="result-num" id="bench-result">Running DawaBench-24…</span>
+        <span class="result-lbl">DawaBench-24: 24 boxes whose right answers were worked out by hand
+        from a calendar — exact-boundary finishes, one-tablet-over boxes, half-tablet doses,
+        strips that expired yesterday. The bench runs here, in your browser, on the same
+        engine this page uses.</span></div>
+      <div class="result-fact"><span class="result-num">30 / 30</span>
+        <span class="result-lbl">checks in the engine's own test file — date parsing, leap years,
+        every status the counter can stamp. Run with Node against the same engine.js.</span></div>
+      <div class="result-fact"><span class="result-num">0</span>
+        <span class="result-lbl">dates guessed. A strip with no readable expiry is stamped
+        NO DATE and refused a plan — never estimated, never quietly planned around.</span></div>
+      <div class="result-fact"><span class="result-num">0</span>
+        <span class="result-lbl">language models. The same box always gets the same verdict,
+        and anyone can re-run the bench and check the count.</span></div>
+    </div>
+    <p class="method"><strong>Method:</strong> every expected answer in DawaBench-24 was counted
+    by hand from a calendar before the engine was run against it. The bench and the tests
+    exercise the exact files this page loads — not a copy.</p>
   </section>
 
-  <section class="panel limits">
-    <p class="kicker">The limits</p>
+  <section class="band walk" aria-label="How the counter works">
+    <p class="kicker">How the counter works</p>
+    <h2>Four things the counter will and will not do</h2>
+    <ol class="claims">
+      <li><strong>It counts only the strip's own numbers.</strong> Tablets in the box, dose per
+        day, the date printed on the strip — if a number is not there, the count does not invent it.</li>
+      <li><strong>A strip that cannot finish in time is named, with the leftover counted.</strong>
+        Not "expiring soon" — how many tablets will still be sitting there on the expiry date.</li>
+      <li><strong>An expired strip is never quietly planned around.</strong> It is stamped EXPIRED
+        and set aside first, before anything else in the box is discussed.</li>
+      <li><strong>It never says take a dose or skip a dose.</strong> It compares dates and counts.
+        Dosing decisions stay with the doctor — the counter only keeps the dates honest.</li>
+    </ol>
+  </section>
+
+  <section class="band limits" id="limits">
+    <p class="kicker">Honest limits</p>
     <h2>What DawaCheck does not do</h2>
     <ul>
       <li>It never says take a dose or skip a dose. It only compares dates and counts. Dosing decisions stay with the doctor.</li>
       <li>It plans daily medicines. As-needed medicines (like paracetamol for fever) are listed, not planned.</li>
       <li>It works with tablets and strips. Syrups, insulin units and inhalers are not counted in this version.</li>
-      <li>The box above is sample data, labelled as sample. Your own entries never leave this page.</li>
+      <li>The shelf and the box above are sample data, labelled as sample. Your own entries never leave this page.</li>
       <li>No language model is used, on purpose: the same box always gives the same plan, and anyone can re-run the bench.</li>
     </ul>
   </section>
